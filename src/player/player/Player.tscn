@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://src/player/player/components/IronFatigueComponent.gd" id="8"]
 [ext_resource type="Script" path="res://src/player/PlayerStateMachine.gd" id="9"]
 [ext_resource type="Script" path="res://src/player/animation/AnimationController.gd" id="10"]
+[ext_resource type="Script" path="res://src/world/interaction/InteractionDetector.gd" id="11"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(48, 96)
@@ -43,12 +44,17 @@ script = ExtResource("4")
 script = ExtResource("5")
 
 [node name="InteractionArea" type="Area2D" parent="Components/InteractionComponent"]
+collision_layer = 0
+collision_mask = 128
 monitoring = true
 monitorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Components/InteractionComponent/InteractionArea"]
 shape = RectangleShape2D.new()
 size = Vector2(96, 96)
+
+[node name="InteractionDetector" type="Node2D" parent="Components/InteractionComponent"]
+script = ExtResource("11")
 
 [node name="PlayerAudioComponent" type="Node" parent="Components"]
 script = ExtResource("6")

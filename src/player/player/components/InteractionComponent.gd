@@ -13,9 +13,18 @@ var player_ref: Node = null
 var current_target_id: String = ""
 var last_context: Dictionary = {}
 
+@onready var detector: InteractionDetector = $InteractionDetector
+
 
 func configure(root_player: Node) -> void:
 	player_ref = root_player
+	if detector:
+		detector.configure(self)
+
+
+func trigger_active_interaction() -> void:
+	if current_target_id != "":
+		request_interaction(current_target_id, {})
 
 
 func request_interaction(interactable_id: String, context: Dictionary = {}) -> void:

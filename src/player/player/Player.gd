@@ -69,6 +69,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if InputManager.is_action_just_pressed("interact"):
+		if interaction_component:
+			interaction_component.trigger_active_interaction()
+
 	if dodge_component:
 		dodge_component.process(delta)
 
