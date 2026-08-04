@@ -15,6 +15,21 @@ var current_target: Node = null
 var candidates: Array[Node] = []
 
 
+func _ready() -> void:
+	var parent_node := get_parent()
+	if parent_node:
+		var area: Area2D = parent_node.get_node_or_null("InteractionArea")
+		if area:
+			if not area.area_entered.is_connected(_on_area_entered):
+				area.area_entered.connect(_on_area_entered)
+			if not area.area_exited.is_connected(_on_area_exited):
+				area.area_exited.connect(_on_area_exited)
+			if not area.body_entered.is_connected(_on_body_entered):
+				area.body_entered.connect(_on_body_entered)
+			if not area.body_exited.is_connected(_on_body_exited):
+				area.body_exited.connect(_on_body_exited)
+
+
 func configure(component: InteractionComponent) -> void:
 	interaction_component = component
 
@@ -39,6 +54,43 @@ func unregister_candidate(target: Node) -> void:
 	if current_target == target:
 		current_target = null
 		_update_current_target()
+
+
+func _on_area_entered(area: Area2D) -> void:
+	_handle_entered(area)
+
+
+func _on_area_exited(area: Area2D) -> void:
+	_handle_exited(area)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	_handle_entered(body)
+
+
+func _on_body_exited(body: Node2D) -> void:
+	_handle_exited(body)
+
+
+func _handle_entered(node: Node2D) -> void:
+	if node == null:
+		return
+	var target: Node = node
+	if not _is_interactable_target(target) and node.get_parent() != null:
+		target = node.get_parent()
+
+	if _is_interactable_target(target):
+		register_candidate(target)
+
+
+func _handle_exited(node: Node2D) -> void:
+	if node == null:
+		return
+	var target: Node = node
+	if not _is_interactable_target(target) and node.get_parent() != null:
+		target = node.get_parent()
+
+	unregister_candidate(target)
 
 
 func clear_candidates() -> void:
@@ -83,10 +135,12 @@ func _is_interactable_target(target: Node) -> bool:
 func _update_current_target() -> void:
 	if candidates.is_empty():
 		current_target = null
+		if interaction_component != null:
+			interaction_component.current_target_id = ""
 		return
 
 	var next_target: Node = candidates[0]
 	if current_target != next_target:
 		current_target = next_target
 		if interaction_component != null:
-			interaction_component.request_interaction(get_current_target_id(), {})
+			interaction_component.current_target_id = get_current_target_id()
