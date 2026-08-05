@@ -15,6 +15,8 @@ class_name Player
 @onready var health_component: HealthComponent = $Components/HealthComponent
 @onready var stamina_component: StaminaComponent = $Components/StaminaComponent
 @onready var interaction_component: InteractionComponent = $Components/InteractionComponent
+@onready var interaction_area_sensor: InteractionAreaSensor = $Components/InteractionComponent/InteractionArea
+@onready var interaction_detector: InteractionDetector = $Components/InteractionComponent/InteractionDetector
 @onready var audio_component: PlayerAudioComponent = $Components/PlayerAudioComponent
 @onready var dodge_component: DodgeComponent = $Components/DodgeComponent
 @onready var iron_fatigue_component: IronFatigueComponent = $Components/IronFatigueComponent
@@ -54,6 +56,12 @@ func _ready() -> void:
 
 	if interaction_component:
 		interaction_component.configure(self)
+
+	if interaction_detector and interaction_component:
+		interaction_detector.configure(interaction_component)
+
+	if interaction_area_sensor and interaction_detector:
+		interaction_area_sensor.configure(interaction_detector)
 
 	if dodge_component:
 		dodge_component.configure(self)

@@ -88,5 +88,15 @@ func _update_current_target() -> void:
 	var next_target: Node = candidates[0]
 	if current_target != next_target:
 		current_target = next_target
-		if interaction_component != null:
-			interaction_component.request_interaction(get_current_target_id(), {})
+
+
+## Solicita a interação com o alvo atual, se houver um. Não é chamado
+## automaticamente por mudança de candidato — precisa ser invocado
+## explicitamente por quem lê o input (Player), mantendo a percepção
+## (candidatos/alvo atual) separada do gatilho de interação.
+func request_interaction() -> void:
+	if interaction_component == null:
+		return
+	if current_target == null:
+		return
+	interaction_component.request_interaction(get_current_target_id(), {})
