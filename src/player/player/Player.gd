@@ -35,7 +35,7 @@ func _ready() -> void:
 
 	if camera:
 		camera.enabled = true
-		camera.current = true
+		camera.make_current()
 		camera.position_smoothing_enabled = true
 		camera.position_smoothing_speed = 6.0
 
