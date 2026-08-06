@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 		state_machine.handle_input()
 		state_machine.physics_process(delta)
 
-	var velocity_result := movement_component.process(player, delta)
+	var velocity_result: Vector2 = movement_component.process(player, delta)
 	player.velocity = velocity_result
 	player.move_and_slide()
 

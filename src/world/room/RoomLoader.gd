@@ -142,13 +142,13 @@ func _validate_world_state(room_data: RoomData, room_id: String) -> bool:
 	# Integração preparada para o WorldStateManager: nesta fase o sistema
 	# ainda não existe por completo, então o loader só consulta flags de
 	# gate/permissão em um formato estável para não criar acoplamento.
-	var room_locked := WorldStateManager.get_flag("room_%s_locked" % room_id, false)
-	var room_blocked := WorldStateManager.get_flag("room_%s_blocked" % room_id, false)
-	var connection_unlocked := WorldStateManager.get_flag("room_%s_connection_open" % room_id, true)
+	var room_locked: bool = WorldStateManager.get_flag("room_%s_locked" % room_id, false)
+	var room_blocked: bool = WorldStateManager.get_flag("room_%s_blocked" % room_id, false)
+	var connection_unlocked: bool = WorldStateManager.get_flag("room_%s_connection_open" % room_id, true)
 	if room_locked or room_blocked or not connection_unlocked:
 		return false
 
-	var checkpoint_state := WorldStateManager.get_flag("checkpoint_%s_active" % room_data.checkpoint, true)
+	var checkpoint_state: bool = WorldStateManager.get_flag("checkpoint_%s_active" % room_data.checkpoint, true)
 	if not checkpoint_state and room_data.checkpoint != "":
 		Signals.world_state_changed.emit("checkpoint_%s_active" % room_data.checkpoint, true)
 	return true

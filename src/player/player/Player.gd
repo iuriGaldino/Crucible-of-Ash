@@ -85,7 +85,7 @@ func _physics_process(delta: float) -> void:
 		state_machine.physics_process(delta)
 
 	if movement_component:
-		var velocity_result := movement_component.process(self, delta)
+		var velocity_result: Vector2 = movement_component.process(self, delta)
 		velocity = velocity_result
 		move_and_slide()
 

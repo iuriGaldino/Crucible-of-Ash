@@ -20,21 +20,21 @@ func configure() -> void:
 
 
 func add_fatigue(amount: float) -> void:
-	var previous_value := current_fatigue
+	var previous_value: float = current_fatigue
 	current_fatigue = clampf(current_fatigue + amount, 0.0, max_fatigue)
 	Signals.fatigue_changed.emit(current_fatigue, previous_value)
 	_check_thresholds()
 
 
 func remove_fatigue(amount: float) -> void:
-	var previous_value := current_fatigue
+	var previous_value: float = current_fatigue
 	current_fatigue = clampf(current_fatigue - amount, 0.0, max_fatigue)
 	Signals.fatigue_changed.emit(current_fatigue, previous_value)
 	_check_thresholds()
 
 
 func reset_fatigue() -> void:
-	var previous_value := current_fatigue
+	var previous_value: float = current_fatigue
 	current_fatigue = 0.0
 	Signals.fatigue_changed.emit(current_fatigue, previous_value)
 	_check_thresholds()

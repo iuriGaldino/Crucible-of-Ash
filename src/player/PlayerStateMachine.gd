@@ -37,7 +37,7 @@ func change_state(state_name: String) -> void:
 	if current_state and current_state.state_name == state_name:
 		return
 
-	var previous_state_name := ""
+	var previous_state_name: String = ""
 	if current_state:
 		previous_state_name = current_state.state_name
 		current_state.exit()

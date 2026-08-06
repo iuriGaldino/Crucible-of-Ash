@@ -82,7 +82,7 @@ func _set_bus_volume(bus_name: String, linear_value: float) -> void:
 
 ## Persiste as configurações atuais em disco.
 func save_config() -> void:
-	var config := ConfigFile.new()
+	var config: ConfigFile = ConfigFile.new()
 
 	config.set_value("audio", "master_volume", master_volume)
 	config.set_value("audio", "music_volume", music_volume)
@@ -97,15 +97,15 @@ func save_config() -> void:
 	# o InputManager é responsável por converter custom_key_bindings
 	# para um formato serializável antes de chamar isso (Etapa futura).
 
-	var error := config.save(GameConstants.CONFIG_FILE_PATH)
+	var error: Error = config.save(GameConstants.CONFIG_FILE_PATH)
 	if error != OK:
 		push_error("GameConfig: falha ao salvar configurações (erro %d)" % error)
 
 
 ## Carrega configurações do disco. Se não existir arquivo, mantém defaults.
 func load_config() -> void:
-	var config := ConfigFile.new()
-	var error := config.load(GameConstants.CONFIG_FILE_PATH)
+	var config: ConfigFile = ConfigFile.new()
+	var error: Error = config.load(GameConstants.CONFIG_FILE_PATH)
 	if error != OK:
 		# Primeiro boot ou arquivo inexistente: usa defaults e aplica.
 		apply_audio_settings()

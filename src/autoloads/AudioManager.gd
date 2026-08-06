@@ -35,7 +35,7 @@ func _ready() -> void:
 	add_child(_voice_player)
 
 	for i in range(SFX_POOL_SIZE):
-		var sfx_player := AudioStreamPlayer.new()
+		var sfx_player: AudioStreamPlayer = AudioStreamPlayer.new()
 		sfx_player.bus = "SFX"
 		add_child(sfx_player)
 		_sfx_players.append(sfx_player)
@@ -58,7 +58,7 @@ func play_music(stream: AudioStream, fade_in: bool = true) -> void:
 	if fade_in:
 		_music_player.volume_db = -40.0
 		_music_player.play()
-		var tween := create_tween()
+		var tween: Tween = create_tween()
 		tween.tween_property(_music_player, "volume_db", 0.0, 1.5)
 	else:
 		_music_player.volume_db = 0.0
@@ -69,7 +69,7 @@ func stop_music(fade_out: bool = true) -> void:
 	if not fade_out:
 		_music_player.stop()
 		return
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_property(_music_player, "volume_db", -40.0, 1.0)
 	tween.tween_callback(_music_player.stop)
 

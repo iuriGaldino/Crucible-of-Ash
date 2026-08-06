@@ -20,7 +20,7 @@ func exit() -> void:
 
 
 func physics_update(delta: float) -> void:
-	var action := check_transitions()
+	var action: String = check_transitions()
 	if action != "":
 		state_machine.change_state(action)
 

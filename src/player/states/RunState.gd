@@ -19,7 +19,7 @@ func exit() -> void:
 
 
 func physics_update(delta: float) -> void:
-	var action := check_transitions()
+	var action: String = check_transitions()
 	if action != "":
 		state_machine.change_state(action)
 
@@ -29,7 +29,7 @@ func handle_input() -> void:
 
 
 func check_transitions() -> String:
-	var movement_axis := InputManager.get_movement_axis()
+	var movement_axis: float = InputManager.get_movement_axis()
 	if absf(movement_axis) <= 0.0:
 		return "Idle"
 	if InputManager.is_action_just_pressed("jump"):

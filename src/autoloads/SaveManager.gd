@@ -32,7 +32,7 @@ func save_game(slot_index: int = 1) -> void:
 	}
 
 	var path: String = _slot_path(slot_index)
-	var file := FileAccess.open(path, FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_error("SaveManager: falha ao abrir arquivo para escrita: %s" % path)
 		return
@@ -49,7 +49,7 @@ func load_game(slot_index: int = 1) -> void:
 		push_warning("SaveManager: nenhum save encontrado em %s" % path)
 		return
 
-	var file := FileAccess.open(path, FileAccess.READ)
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
 	var raw_text: String = file.get_as_text()
 	file.close()
 

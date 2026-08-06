@@ -30,7 +30,7 @@ func _connect_signals() -> void:
 
 
 func _on_player_state_changed(old_state: String, new_state: String) -> void:
-	var visual_state := _map_state_to_visual(new_state)
+	var visual_state: String = _map_state_to_visual(new_state)
 	_apply_visual_state(visual_state)
 
 

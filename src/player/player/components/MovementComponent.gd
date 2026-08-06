@@ -23,9 +23,9 @@ func process(player: CharacterBody2D, delta: float) -> Vector2:
 	if player == null:
 		return Vector2.ZERO
 
-	var input_axis := InputManager.get_movement_axis()
-	var target_speed := input_axis * move_speed
-	var current_speed := player.velocity.x
+	var input_axis: float = InputManager.get_movement_axis()
+	var target_speed: float = input_axis * move_speed
+	var current_speed: float = player.velocity.x
 
 	if input_axis != 0.0:
 		current_speed = move_toward(current_speed, target_speed, acceleration * delta)
