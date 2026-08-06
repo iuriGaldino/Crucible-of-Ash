@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/interaction/DoorInteractable.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(64, 96)
+
+[node name="DoorInteractable" type="Node2D"]
+script = ExtResource("1")
+door_name = "Wooden Door"
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+monitorable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("RectangleShape2D_door")

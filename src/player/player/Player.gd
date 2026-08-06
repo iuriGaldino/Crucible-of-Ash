@@ -89,6 +89,10 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity_result
 		move_and_slide()
 
+	if InputManager.is_just_pressed("interact") and interaction_detector and interaction_component:
+		var target_id: String = interaction_detector.get_current_target_id()
+		interaction_component.request_interaction(target_id, {})
+
 	if velocity.x != 0.0:
 		Signals.player_moved.emit(global_position)
 

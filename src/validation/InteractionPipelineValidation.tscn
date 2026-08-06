@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://src/player/player/Player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://src/world/interaction/DoorInteractable.tscn" id="2"]
+[ext_resource type="Script" path="res://src/validation/InteractionValidationHarness.gd" id="3"]
+
+[node name="InteractionPipelineValidation" type="Node2D"]
+script = ExtResource("3")
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(760, 540)
+
+[node name="DoorInteractable" parent="." instance=ExtResource("2")]
+position = Vector2(900, 540)
+interactable_id = "door_validation_01"
+door_name = "Validation Door"
